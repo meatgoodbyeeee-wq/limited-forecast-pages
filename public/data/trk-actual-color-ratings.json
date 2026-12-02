@@ -4,55 +4,55 @@
  "source_type": "Color Ratings",
  "expansion": "TRK",
  "format": "PremierDraft",
- "source_url": "https://www.17lands.com/color_ratings/data?expansion=TRK&event_type=PremierDraft&start_date=2026-11-10&end_date=2026-11-30&combine_splash=false",
+ "source_url": "https://www.17lands.com/color_ratings/data?expansion=TRK&event_type=PremierDraft&start_date=2026-11-10&end_date=2026-12-01&combine_splash=false",
  "attribution": "17Lands (17lands.com) Color Ratings",
  "splash": false,
  "window_start": "2026-11-10",
- "window_end": "2026-11-30",
- "data_date": "2026-11-30",
+ "window_end": "2026-12-01",
+ "data_date": "2026-12-01",
  "final": false,
- "fetched_at": "2026-11-30T16:39:55+00:00",
- "fetched_date_jst": "2026-12-01",
+ "fetched_at": "2026-12-01T23:34:38+00:00",
+ "fetched_date_jst": "2026-12-02",
  "pairs": {
   "WU": {
-   "wr_pct": 54.53864402547135,
-   "games": 8009
+   "wr_pct": 54.57520300569628,
+   "games": 8251
   },
   "UB": {
-   "wr_pct": 49.80849899689951,
-   "games": 10966
+   "wr_pct": 49.91535240131872,
+   "games": 11223
   },
   "BR": {
-   "wr_pct": 58.07447027360625,
-   "games": 34027
+   "wr_pct": 58.05009962994592,
+   "games": 35130
   },
   "RG": {
-   "wr_pct": 57.86745507602519,
-   "games": 26044
+   "wr_pct": 57.819268110530246,
+   "games": 26780
   },
   "WG": {
-   "wr_pct": 53.40627114820663,
-   "games": 8866
+   "wr_pct": 53.39158929546696,
+   "games": 9155
   },
   "WB": {
-   "wr_pct": 54.038959269854246,
-   "games": 22023
+   "wr_pct": 54.09596384741483,
+   "games": 22571
   },
   "BG": {
-   "wr_pct": 57.7228660981121,
-   "games": 13719
+   "wr_pct": 57.709219858156025,
+   "games": 14100
   },
   "UG": {
-   "wr_pct": 54.13502975579725,
-   "games": 4873
+   "wr_pct": 54.123711340206185,
+   "games": 5044
   },
   "UR": {
-   "wr_pct": 56.285259655721106,
-   "games": 13826
+   "wr_pct": 56.25264047317279,
+   "games": 14202
   },
   "WR": {
-   "wr_pct": 56.545076131011065,
-   "games": 18258
+   "wr_pct": 56.531435853865766,
+   "games": 18832
   }
  }
 }
