@@ -4,55 +4,55 @@
  "source_type": "Color Ratings",
  "expansion": "TRK",
  "format": "PremierDraft",
- "source_url": "https://www.17lands.com/color_ratings/data?expansion=TRK&event_type=PremierDraft&start_date=2026-11-10&end_date=2026-12-06&combine_splash=false",
+ "source_url": "https://www.17lands.com/color_ratings/data?expansion=TRK&event_type=PremierDraft&start_date=2026-11-10&end_date=2026-12-07&combine_splash=false",
  "attribution": "17Lands (17lands.com) Color Ratings",
  "splash": false,
  "window_start": "2026-11-10",
- "window_end": "2026-12-06",
- "data_date": "2026-12-06",
- "final": false,
- "fetched_at": "2026-12-06T14:14:40+00:00",
- "fetched_date_jst": "2026-12-06",
+ "window_end": "2026-12-07",
+ "data_date": "2026-12-07",
+ "final": true,
+ "fetched_at": "2026-12-07T16:43:53+00:00",
+ "fetched_date_jst": "2026-12-08",
  "pairs": {
   "WU": {
-   "wr_pct": 54.622479622479624,
-   "games": 9324
+   "wr_pct": 54.43011429170599,
+   "games": 9537
   },
   "UB": {
-   "wr_pct": 49.93573264781491,
-   "games": 12448
+   "wr_pct": 50.01179894596083,
+   "games": 12713
   },
   "BR": {
-   "wr_pct": 58.08178690828044,
-   "games": 41278
+   "wr_pct": 58.04989732574881,
+   "games": 42367
   },
   "RG": {
-   "wr_pct": 57.72328561646069,
-   "games": 30667
+   "wr_pct": 57.662592616047114,
+   "games": 31582
   },
   "WG": {
-   "wr_pct": 53.43554798409994,
-   "games": 10566
+   "wr_pct": 53.45065880401732,
+   "games": 10853
   },
   "WB": {
-   "wr_pct": 54.18326693227091,
-   "games": 25853
+   "wr_pct": 54.24740874267688,
+   "games": 26628
   },
   "BG": {
-   "wr_pct": 57.37962738930559,
-   "games": 16532
+   "wr_pct": 57.26737338044758,
+   "games": 16980
   },
   "UG": {
-   "wr_pct": 54.076510299463386,
-   "games": 5777
+   "wr_pct": 54.09395973154363,
+   "games": 5960
   },
   "UR": {
-   "wr_pct": 56.117395291959646,
-   "games": 16355
+   "wr_pct": 55.99045346062053,
+   "games": 16760
   },
   "WR": {
-   "wr_pct": 56.68849811591602,
-   "games": 22292
+   "wr_pct": 56.741427086941464,
+   "games": 23096
   }
  }
 }
