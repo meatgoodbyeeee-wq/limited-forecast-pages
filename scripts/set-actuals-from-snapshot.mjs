@@ -24,7 +24,7 @@ const {cards, unmatched} = matchCards(doc.cards, forecast.cards);
 if (cards.length < forecast.cards.length * 0.9) throw new Error(`only ${cards.length} of ${forecast.cards.length} cards matched`);
 const out = {schema: 1, source: '17Lands', source_type: 'Card Data', expansion: code.toUpperCase(), format: 'PremierDraft',
   source_url: doc.source_url, attribution: '17Lands (17lands.com) Card Data',
-  window_start: doc.window_start, window_end: doc.window_end, data_date: doc.window_end, final: false,
+  window_start: doc.window_start, window_end: doc.window_end, data_date: doc.window_end, final: doc.final === true,
   fetched_at: doc.fetched_at, fetched_date_jst: doc.fetched_date_jst, ...(rest.includes('--preview') ? {preview_only: true} : {}), cards};
 mkdirSync(dirname(outPath), {recursive: true});
 writeFileSync(outPath, JSON.stringify(out) + '\n');

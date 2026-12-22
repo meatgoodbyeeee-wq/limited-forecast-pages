@@ -33,6 +33,8 @@ jobs:
         with:
           node-version: 22
       - run: npm ci --no-audit --no-fund
+      - name: Make the small art strips for the PC image view
+        run: node scripts/make-thumbs.mjs
       - run: gunzip -k public/forecast.json.gz
       - run: for file in data/{target,model,adopted-gih-fra,live-policy}.json.gz; do gunzip -k "$file"; done
       - run: node scripts/refresh-forecast.mjs

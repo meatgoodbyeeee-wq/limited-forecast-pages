@@ -2,6 +2,7 @@ import type {Card} from '@/lib/types';
 import type {Lang} from '@/lib/i18n';
 import {cardName,japaneseCardImage} from '@/components/card-artwork';
 import {MANA} from '@/components/deck-color-chart';
+import {thumbPath} from '@/lib/thumb.mjs';
 
 /** PC card list: one column per color, one row per grade (17Lands-style tier list). */
 type ColKey='W'|'U'|'B'|'R'|'G'|'M'|'C';
@@ -20,6 +21,12 @@ export function makeGrader(all:{gih:number}[]){
 const RARITY_EDGE:Record<string,string>={common:'#4b5563',uncommon:'#9fb3c8',rare:'#d4b04a',mythic:'#e8592f',land:'#6b7280'};
 /** Card art at 70% of its brightness: a 30% black layer directly over the image (text stays at full brightness). */
 const ART_DIM='linear-gradient(rgba(0,0,0,.3),rgba(0,0,0,.3))';
+/** Card art behind a tile: a small strip cut from the card (scripts/make-thumbs.mjs), loaded only near the visible area.
+ *  Where no strip was made, the full card image is used at the same position. */
+function TileArt({src}:{src:string}){
+  return <img src={thumbPath(src)} alt="" loading="lazy" decoding="async" onError={e=>{const i=e.currentTarget;if(!i.dataset.full){i.dataset.full='1';i.src=src;}}}
+    className="absolute inset-y-0 left-[-15%] h-full w-[130%] max-w-none object-cover" style={{objectPosition:'50% 31%'}}/>;
+}
 const f1=(n:number)=>Number.isFinite(n)?n.toFixed(1):'—';
 
 /** Sort keys that the grade table cannot show (it is always ordered by forecast GIH WR): these get a flat grid in the given order. */
@@ -35,10 +42,12 @@ export function TierGrid({cards,all,lang,selectedId,onSelect,onOpen,narrowHint,s
     return <button key={card.id} type="button" title={`${card.name} · GIH WR ${f1(card.gih)}% · ALSA ${card.alsa.toFixed(2)}`}
       onClick={()=>onOpen(card.id)}
       className={'relative flex w-full min-h-11 items-center justify-between gap-1.5 overflow-hidden rounded-sm pl-2.5 pr-1.5 py-1 text-left text-white focus-visible:outline-2 focus-visible:outline-primary '+(selectedId===card.id?'ring-2 ring-primary':'hover:brightness-125')}
-      style={{boxShadow:`inset 3px 0 0 ${RARITY_EDGE[card.rarity]||RARITY_EDGE.common}`,backgroundColor:'#1f2430',backgroundImage:`linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,.25) 100%)${src?`,${ART_DIM},url("${src}")`:''}`,backgroundSize:'100% 100%,100% 100%,130% auto',backgroundPosition:'0 0,0 0,50% 31%',backgroundRepeat:'no-repeat'}}>
-      <span className="text-[13px] font-semibold leading-tight underline underline-offset-2 [text-shadow:0_1px_2px_#000] min-w-0 break-words">{rank!=null&&<span className="no-underline inline-block mr-1 text-[11px] font-normal opacity-80 number">{rank}.</span>}{name}</span>
-      {rank==null?<span className="shrink-0 text-xs number [text-shadow:0_1px_2px_#000]">{f1(card.gih)}%</span>
-        :<span className="shrink-0 text-right text-[11px] leading-tight number [text-shadow:0_1px_2px_#000]"><span className="block">{ja?'予測 ':'Fcst '}{pred}</span><span className="block font-semibold" style={{color:PINK}}>{ja?'実測 ':'Obs '}{obsText}</span></span>}
+      style={{boxShadow:`inset 3px 0 0 ${RARITY_EDGE[card.rarity]||RARITY_EDGE.common}`,backgroundColor:'#1f2430'}}>
+      {src&&<TileArt src={src}/>}
+      <span aria-hidden="true" className="absolute inset-0" style={{boxShadow:`inset 3px 0 0 ${RARITY_EDGE[card.rarity]||RARITY_EDGE.common}`,backgroundImage:`linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,.25) 100%)${src?`,${ART_DIM}`:''}`}}/>
+      <span className="relative text-[13px] font-semibold leading-tight underline underline-offset-2 [text-shadow:0_1px_2px_#000] min-w-0 break-words">{rank!=null&&<span className="no-underline inline-block mr-1 text-[11px] font-normal opacity-80 number">{rank}.</span>}{name}</span>
+      {rank==null?<span className="relative shrink-0 text-xs number [text-shadow:0_1px_2px_#000]">{f1(card.gih)}%</span>
+        :<span className="relative shrink-0 text-right text-[11px] leading-tight number [text-shadow:0_1px_2px_#000]"><span className="block">{ja?'予測 ':'Fcst '}{pred}</span><span className="block font-semibold" style={{color:PINK}}>{ja?'実測 ':'Obs '}{obsText}</span></span>}
     </button>;
   };
   if(sort&&FLAT_SORTS.has(sort)){

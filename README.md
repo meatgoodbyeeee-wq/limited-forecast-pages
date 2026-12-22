@@ -74,3 +74,9 @@ Set Settings → Pages → Source to GitHub Actions. Push to main or manually ru
 4. **公開**：確認後、`lib/set-config.mjs` の `available` を `true` にする。確認だけしたいときは `?set=TRK&preview=1`（ローカルでは `BUILD_UNPUBLISHED=1` でビルド）
 5. 発売後の実測の取り込み（17Lands）はFRA専用のまま。新セットで使うときは `live: true` にしたうえで、取り込み側（`live/<code>-public-game.json` など）の対応が必要
 - カード画像・日本語テキストはFRAのみ登録済み。他のセットは英語表示（画像は準備中）。CSPの制約で外部サイトの画像は直接読み込まない
+
+## カードへのリンク・SNS 用の情報・画像の軽量化（2026-12-22）
+- カードの詳細を開くと、アドレスが `?set=TRK&card=<英語名から作った文字列>` に変わる（`lib/card-link.mjs`）。詳細の「リンクをコピー」で共有でき、ブラウザの「戻る」で閉じる
+- 共有時の説明文と画像は `index.html` の OGP と `public/og.png`。静的なサイトなので、どのカードのリンクでも同じ画像になる
+- PC の画像表示のタイルは、カード画像から切り出した細い画像（`scripts/make-thumbs.mjs`、Pages のビルドで作る。リポジトリには入れない）を、画面に近づいた分だけ読み込む。無いときは元の画像を使う
+- TRK の実測は、FRA と同じく発売後28日間（2026-12-07 まで）で固定（取得はデータリポジトリの `scripts/trk_card_data.py`）

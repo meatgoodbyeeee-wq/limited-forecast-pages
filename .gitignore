@@ -2,3 +2,4 @@ node_modules/
 dist/
 
 public/forecast-trk.json
+public/cards/
